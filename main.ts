@@ -14,6 +14,9 @@ if (line.length < 1 || line.length > 140) {
 if (line.includes("\n") || line.includes("\r")) {
   throw new Error("line must be a single line");
 }
+if (line.trim().length === 0 || line !== line.trim()) {
+  throw new Error("line must not be blank or padded with whitespace");
+}
 
 const outputDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
