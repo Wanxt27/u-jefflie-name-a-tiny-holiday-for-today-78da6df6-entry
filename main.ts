@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  "Tiny Parade Day: march around your kitchen behind a spoon, waving at the fridge.";
+  "Tiny Parade Day: proudly march once around your kitchen behind a raised spoon, waving at the fridge, your only spectator.";
 
 if (line.length < 1 || line.length > 140) {
   throw new Error(`line must be 1-140 characters, got ${line.length}`);
