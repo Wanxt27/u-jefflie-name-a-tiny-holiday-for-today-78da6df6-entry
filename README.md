@@ -20,3 +20,5 @@ cat /output/entry.txt
 `main.ts` validates the 1–140 character, single-line gate, creates the
 output directory if needed, and writes the single line to `entry.txt`
 inside `OUTPUT_DIR` (default `/output`).
+
+Validation mirrors the single-line character gate.
