@@ -17,7 +17,11 @@ if (line.includes("\n") || line.includes("\r")) {
 if (line.trim().length === 0 || line !== line.trim()) {
   throw new Error("line must not be blank or padded with whitespace");
 }
+if (/\t| {2,}/.test(line)) {
+  throw new Error("line must use single spaces, no tabs");
+}
 
 const outputDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
+console.log(`wrote entry.txt (${line.length} chars)`);
